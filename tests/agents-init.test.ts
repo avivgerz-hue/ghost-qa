@@ -110,7 +110,8 @@ describe('ghost-qa init — universal agent installation', () => {
 describe('README documents the universal integrations', () => {
   const readme = readText(join(root, 'README.md'));
   it('has the supported-agents table and the CI action section', () => {
-    expect(readme).toContain('Supported Coding Agents (Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)');
+    expect(readme).toContain('Supported Coding Agents (Grok Build, Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)');
+    expect(readme).toMatch(/^\| \[\*\*Grok Build\*\*\]\(#grok-build\) \|[^\n]*\n\| \*\*Claude Code\*\* \|/m);
     for (const agent of ['**Claude Code**', '**OpenCode**', '**Cursor**', '**Windsurf**', '**VS Code / GitHub Copilot**', '**Cline / Roo Code**', '**Zed**']) {
       expect(readme, agent).toContain(agent);
     }
