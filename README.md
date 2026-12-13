@@ -300,7 +300,7 @@ Works with any stack that serves HTML on localhost — Next.js, Vite, Remix, Ast
 
 `SKILL.md` (repo root) is the master **Staff QA Engineer Protocol**. One command — `npx -y ghost-qa init` — connects it, plus the 8-trap MCP server, into every major coding agent in its native dialect. All writes are idempotent (marker-delimited protocol blocks, JSON merges that preserve your existing servers/settings):
 
-## 🔌 Coding agent setup
+## 🔌 Supported Coding Agents (Grok Build, Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)
 
 | Agent | Setup and files |
 | --- | --- |
