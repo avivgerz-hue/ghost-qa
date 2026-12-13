@@ -27,7 +27,7 @@ npx -y ghost-qa@latest test http://localhost:3000
 
 ![ghost-qa terminal preview](./assets/hero-terminal.svg)
 
-**Grok Build — planned integration; compatibility has not yet been verified.**
+**[Grok Build](#grok-build)** · Check a local app in the browser with a manually installed terminal skill.
 
 Coding agents (Claude Code, Codex, Cursor, Windsurf) write code **blind** — then declare victory while the actual browser has React hydration errors, broken buttons, 500ing APIs, or mobile layout overflow.
 
@@ -300,10 +300,11 @@ Works with any stack that serves HTML on localhost — Next.js, Vite, Remix, Ast
 
 `SKILL.md` (repo root) is the master **Staff QA Engineer Protocol**. One command — `npx -y ghost-qa init` — connects it, plus the 8-trap MCP server, into every major coding agent in its native dialect. All writes are idempotent (marker-delimited protocol blocks, JSON merges that preserve your existing servers/settings):
 
-## 🔌 Supported Coding Agents (Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)
+## 🔌 Coding agent setup
 
-| Agent | What `ghost-qa init` installs |
+| Agent | Setup and files |
 | --- | --- |
+| [**Grok Build**](#grok-build) | Manual terminal setup outside `init` • `.grok/skills/ghost-qa/SKILL.md` |
 | **Claude Code** | `.mcp.json`, `CLAUDE.md`, `.claude/skills/ghost-qa/SKILL.md`, `.claude-plugin/plugin.json` |
 | **OpenCode** | `opencode.json` (`mcp` → ghost-qa), `AGENTS.md` |
 | **OpenAI Codex CLI & universal agents** | `AGENTS.md`, `.agents/skills/ghost-qa/SKILL.md` |
@@ -313,7 +314,19 @@ Works with any stack that serves HTML on localhost — Next.js, Vite, Remix, Ast
 | **Cline / Roo Code** | `.clinerules` |
 | **Zed** | `.zed/settings.json` (`context_servers` → ghost-qa) |
 
-Every dialect wires the same MCP command (`npx -y ghost-qa mcp`) and the same 5-phase protocol: doctor → baseline audit → DOM-to-source mapping → remediation → `ghost_qa_compare` delta verification until QA Health Score 95–100. This repo dogfoods it: root `AGENTS.md`, `CLAUDE.md`, `opencode.json`, and `.claude-plugin/plugin.json` are committed, so Claude Code, OpenCode, and Codex CLI auto-discover ghost-qa here immediately.
+Each `init` integration uses the same MCP command (`npx -y ghost-qa mcp`) and the same 5-phase protocol: doctor → baseline audit → DOM-to-source mapping → remediation → `ghost_qa_compare` delta verification until QA Health Score 95–100. This repo dogfoods it: root `AGENTS.md`, `CLAUDE.md`, `opencode.json`, and `.claude-plugin/plugin.json` are committed, so Claude Code, OpenCode, and Codex CLI auto-discover ghost-qa here immediately.
+
+### Grok Build
+
+Create `.grok/skills/ghost-qa/` in your project and copy this repository’s [`SKILL.md`](SKILL.md) into it. This adds instructions only. Set up Playwright and start your local app before testing. Review the files before replacing an existing copy.
+
+Start a fresh [Grok Build terminal session](https://docs.grok.com/build/features/skills-plugins-marketplaces) at the project root. Look for `/ghost-qa` in the command list and try this request with your local URL.
+
+```text
+/ghost-qa Check http://localhost:3000 for horizontal overflow on mobile. Report the viewport, affected element and browser evidence.
+```
+
+The project copy was checked against the source. Loading and execution in Grok Build remain unverified.
 
 ## ⚖️ Scope & limitations (read this — we mean it)
 
