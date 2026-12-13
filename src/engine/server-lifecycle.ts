@@ -1,4 +1,6 @@
-import { spawn, type ChildProcess } from 'node:child_process';
+import { execFile, spawn, type ChildProcess } from 'node:child_process';
+import { promisify } from 'node:util';
+import { join } from 'node:path';
 import { get as httpGet } from 'node:http';
 import { get as httpsGet } from 'node:https';
 
@@ -118,6 +120,20 @@ export class ManagedDevServer {
   async stop(graceMs = 3_000): Promise<void> {
     const child = this.child;
     if (!child || child.exitCode !== null) {
+      this.child = null;
+      return;
+    }
+    if (process.platform === 'win32' && child.pid) {
+      // The shell wrapper owns the dev server. Terminating just the wrapper
+      // leaves its children listening on the port on Windows.
+      const taskkill = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'taskkill.exe');
+      try {
+        await promisify(execFile)(taskkill, ['/PID', String(child.pid), '/T', '/F'], {
+          windowsHide: true, timeout: Math.max(graceMs, 5000),
+        });
+      } catch (error) {
+        if (child.exitCode === null && child.signalCode === null) throw error;
+      }
       this.child = null;
       return;
     }
