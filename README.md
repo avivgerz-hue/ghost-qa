@@ -27,7 +27,7 @@ npx -y ghost-qa@latest test http://localhost:3000
 
 ![ghost-qa terminal preview](./assets/hero-terminal.svg)
 
-**[Grok Build](#grok-build)** · Check a local app in the browser with a manually installed terminal skill.
+**[Grok Build](#grok-build)** · Check a local app in the browser in the terminal or Agents Window.
 
 Coding agents (Claude Code, Codex, Cursor, Windsurf) write code **blind** — then declare victory while the actual browser has React hydration errors, broken buttons, 500ing APIs, or mobile layout overflow.
 
@@ -304,7 +304,7 @@ Works with any stack that serves HTML on localhost — Next.js, Vite, Remix, Ast
 
 | Agent | Setup and files |
 | --- | --- |
-| [**Grok Build**](#grok-build) | Manual terminal setup outside `init` • `.grok/skills/ghost-qa/SKILL.md` |
+| [**Grok Build**](#grok-build) | `node scripts/install-grok.mjs` • terminal path `.grok/skills/ghost-qa/SKILL.md` |
 | **Claude Code** | `.mcp.json`, `CLAUDE.md`, `.claude/skills/ghost-qa/SKILL.md`, `.claude-plugin/plugin.json` |
 | **OpenCode** | `opencode.json` (`mcp` → ghost-qa), `AGENTS.md` |
 | **OpenAI Codex CLI & universal agents** | `AGENTS.md`, `.agents/skills/ghost-qa/SKILL.md` |
@@ -318,15 +318,25 @@ Each `init` integration uses the same MCP command (`npx -y ghost-qa mcp`) and th
 
 ### Grok Build
 
-Create `.grok/skills/ghost-qa/` in your project and copy this repository’s [`SKILL.md`](SKILL.md) into it. This adds instructions only. Set up Playwright and start your local app before testing. Review the files before replacing an existing copy.
+From a checkout of [this repository](https://github.com/avivgerz-hue/ghost-qa), run the installer with Node.js 20+ and the path to your existing app. Choose the surface you use.
 
-Start a fresh [Grok Build terminal session](https://docs.grok.com/build/features/skills-plugins-marketplaces) at the project root. Look for `/ghost-qa` in the command list and try this request with your local URL.
+```sh
+# Terminal UI
+node scripts/install-grok.mjs "/path/to/app"
+
+# Agents Window
+node scripts/install-grok.mjs --window "/path/to/app"
+```
+
+The [Terminal UI](https://docs.grok.com/build/features/skills-plugins-marketplaces) reads `.grok/skills/ghost-qa/`. The [Agents Window](https://docs.grok.com/build/agents-window/skills) reads `.agents/skills/ghost-qa/`, a path shared with other agents. The installer copies the canonical [`SKILL.md`](SKILL.md). It does not register MCP servers or install CLI dependencies.
+
+Add `--check` to either command to verify an installation without writing files. A matching copy is safe to reinstall. If the contents differ, review the existing directory before moving it aside. Start your local app and check Playwright readiness with `npx -y ghost-qa doctor` before testing. Open a new session in the app root and look for `/ghost-qa` in the slash menu. Try this request with your local URL.
 
 ```text
 /ghost-qa Check http://localhost:3000 for horizontal overflow on mobile. Report the viewport, affected element and browser evidence.
 ```
 
-The project copy was checked against the source. Loading and execution in Grok Build remain unverified.
+Run `node --test scripts/test-grok.mjs` to check both installation paths and conflict handling offline. Live Grok Build activation and execution remain unverified.
 
 ## ⚖️ Scope & limitations (read this — we mean it)
 
