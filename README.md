@@ -27,6 +27,8 @@ npx -y ghost-qa@latest test http://localhost:3000
 
 ![ghost-qa terminal preview](./assets/hero-terminal.svg)
 
+**Grok Build — planned integration; compatibility has not yet been verified.**
+
 Coding agents (Claude Code, Codex, Cursor, Windsurf) write code **blind** — then declare victory while the actual browser has React hydration errors, broken buttons, 500ing APIs, or mobile layout overflow.
 
 `ghost-qa` fixes that. One command launches a headless browser against your running app, crawls the live DOM, safely pokes every button, traps runtime/network/layout failures, and hands the agent a structured **Self-Healing Bug Report** so it fixes its own bugs *before* telling you it's done.
