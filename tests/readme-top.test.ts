@@ -33,7 +33,8 @@ describe('README top — 5-Second Rule star conversion', () => {
 
   it('keeps the final suite section and the supported-agents table intact', () => {
     expect(readme.trimEnd().endsWith('Part of the VibeFoundry Agent Suite') || readme).toContain('## Part of the VibeFoundry Agent Suite');
-    expect(readme).toContain('Supported Coding Agents (Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)');
+    expect(readme).toContain('Supported Coding Agents (Grok Build, Claude Code, OpenCode, Codex, Cursor, Windsurf, Copilot, Cline, Zed)');
+    expect(readme).toMatch(/^\| \[\*\*Grok Build\*\*\]\(#grok-build\) \|[^\n]*\n\| \*\*Claude Code\*\* \|/m);
   });
 });
 
